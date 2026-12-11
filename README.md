@@ -1,6 +1,6 @@
 # Indus Flood Extent Mapping near Sukkur with Sentinel-2
 
-![Flood extent map](outputs/flood_extent.png)
+![Flood extent map](flood_extent.png)
 
 **Question:** How much new surface water appeared near Sukkur, Sindh between
 7 June 2022 and 5 September 2022 in the 2022 Pakistan floods?
