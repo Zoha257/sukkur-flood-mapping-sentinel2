@@ -1,55 +1,12 @@
 """
-Flood-risk mapping with Sentinel-2 NDWI — starter for Zoha Abrar
-GeoTech (deadline 7 Jan 2027) / Copernicus Digital Earth (22 Jan 2027)
-
-What it does
-------------
-Compares a dry-season Sentinel-2 image of the Indus at Sukkur, Sindh,
-with a flood-season image from the 2022 Pakistan floods, and maps the
-newly inundated area with the Normalised Difference Water Index (NDWI).
-
-    NDWI = (Green - NIR) / (Green + NIR)
-         = (Sentinel-2 Band 3 - Band 8) / (Band 3 + Band 8)
-
-Water reflects green and absorbs near-infrared, so water pixels have
-positive NDWI; land/vegetation are usually negative. Threshold NDWI > 0
-gives a water mask. New water = flood water AND NOT dry-season water.
-
-Why Sukkur? The 2022 floods hit Sindh hardest; Sukkur (27.67 N, 68.91 E)
-sits on the Indus, and published flood work uses this area — e.g. the
-UNOSAT map of 27 Aug 2022 for Sindh/Balochistan, and a teaching exercise
-built on the Sentinel-2 scene of 31 Aug 2022, tile T42RVR, over Sindh.
-
-How to run (easiest: Google Colab, free, no account needed for the data)
--------------------------------------------------------------------------
-1. Open https://colab.research.google.com — New notebook.
-2. Upload this file, or paste it into cells.
-3. Run the install cell first (only needed once per Colab session):
-       !pip install -q pystac-client planetary-computer rasterio matplotlib
-4. Run the rest. It searches the Microsoft Planetary Computer STAC
-   catalogue (free, no account) for Sentinel-2 Level-2A scenes, reads
-   only the small window over Sukkur (not the whole 110 km tile),
-   and saves three files in the working folder:
-       ndwi_dry.png / ndwi_flood.png  — NDWI maps, before and during
-       flood_extent.png               — new water in blue, over the dry map
-   It also prints the flooded area in km2 (each 10 m pixel = 0.0001 km2).
-
-If the cloud search returns no clear scene for a date window, widen the
-window or raise max_cloud a little — monsoon cloud is the usual problem,
-not the code. A no-code fallback is in README.md (Copernicus Browser +
-QGIS, using the exact 31 Aug 2022 Sindh scene).
-
-Outputs to put in a portfolio / CV
------------------------------------
-- flood_extent.png (the map) + the printed flooded km2.
-- A 2-line GitHub README: data source, dates, method, result.
-- For GeoTech/CDE, describe it as: "Mapped 2022 Indus flood extent
-  near Sukkur, Sindh, from Sentinel-2 NDWI (B03/B08); quantified newly
-  inundated area by pre/post-flood change detection."
+Flood extent mapping near Sukkur with Sentinel-2 NDWI.
+Compares dry-season (7 June 2022) and flood-season (5 September 2022)
+Sentinel-2 Level-2A scenes. NDWI = (B03 - B08) / (B03 + B08);
+water = NDWI > 0; new water = flood water and not dry-season water.
+Result: 270.7 km2 newly inundated. Run in Google Colab after:
+pip install pystac-client planetary-computer rasterio matplotlib
 """
 
-# --- 0. Install (Colab only; skip if the packages are already installed) ---
-# !pip install -q pystac-client planetary-computer rasterio matplotlib
 
 import numpy as np
 import matplotlib.pyplot as plt
